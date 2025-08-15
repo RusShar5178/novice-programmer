@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Штрихкод сканер</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+        }
+        #output {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        input[type='text'] {
+            width: 300px;
+            height: 30px;
+            font-size: 16px;
+            padding-left: 10px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Сканер штрихкодов</h1>
+    <!-- Начальное поле -->
+    <input type="text" id="scanner-input" placeholder="Отсканируйте штрихкод..."/>
+    
+    <!-- Контейнер для полей сканированных штрихкодов -->
+    <div id="output"></div>
+
+    <script>
+        const scannerInput = document.getElementById("scanner-input");
+        const outputDiv = document.getElementById("output");
+
+        // Функция обработки нового штрихкода
+        function handleNewScan(barcodeValue) {
+            // Создание нового элемента для отображения результата
+            const newInput = document.createElement("input");
+            newInput.type = "text";
+            newInput.readOnly = true;
+            newInput.value = barcodeValue;
+            
+            // Добавление нового поля в контейнер
+            outputDiv.insertBefore(newInput, null);
+            
+            // Сброс текущего значения поля ввода
+            scannerInput.value = "";
+        }
+
+        // Обработка нажатия клавиш
+        scannerInput.addEventListener("keydown", event => {
+            if (event.keyCode === 13 || event.code === "Enter") {
+                const value = scannerInput.value.trim();
+                
+                if (value !== "") {
+                    handleNewScan(value);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
